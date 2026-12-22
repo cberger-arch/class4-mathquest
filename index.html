@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Math Quest: Class 4</title>
+<meta name="claude:search" content="An interactive 6th grade math review game for Class 4 covering powers, order of operations, prime factorization, GCF, LCM, multiplying and dividing fractions, and adding, subtracting, multiplying, and dividing decimals by whole numbers, with boss battles and read-aloud. Students set up their player with a name and color theme, pick a level, type answers, get instant feedback and earn stars, XP, ranks, streaks, medals and badges, like a level map in a puzzle game. Includes quick tips for each lesson, and a progress report students send to their teacher through a form.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf0,#141a33);--ink:light-dark(#1b1d33,#f3f1ea);--soft:light-dark(#5b5e78,#b9bcd6);
+--card:light-dark(#ffffff,#1f2747);--line:light-dark(#e6e0d0,#323c66);
+--blue:#2f5bea;--blueD:light-dark(#2448c4,#5b7dff);--sun:#ffd23f;--pink:#ff4f6d;--ok:light-dark(#178a4c,#4fd68c);--okbg:light-dark(#e3f7ea,#163a2a);--nobg:light-dark(#ffe6ea,#43202a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible Next",Verdana,serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"Atkinson Hyperlegible Next",Verdana,serif;line-height:1.05;margin:0}
+button,input{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+
+/* header band */
+header{background:var(--blue);color:#fff;padding:28px 0 0;position:relative;overflow:hidden}
+header .wrap{position:relative;z-index:1}
+.top{display:flex;flex-wrap:wrap;gap:18px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,6vw,52px)}
+header p{margin:6px 0 0;opacity:.92;max-width:46ch}
+.who{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.who label{font-weight:700}
+.who input{width:200px;min-height:44px;border-radius:12px;border:0;padding:8px 12px;font-size:16px;color:#1b1d33;background:#fff}
+.score{display:flex;align-items:center;gap:8px;background:var(--sun);color:#1b1d33;border-radius:999px;padding:8px 16px;font-weight:800;font-size:20px}
+.score svg{width:24px;height:24px}
+.ov{position:fixed;inset:0;z-index:70;background:rgba(10,12,30,.6);display:none;place-items:center;padding:16px}
+.ov.on{display:grid}
+.dlg{background:var(--card);color:var(--ink);border-radius:24px;padding:26px 24px;width:min(520px,100%);box-shadow:0 20px 60px rgba(0,0,0,.4);border-top:14px solid var(--blue)}
+.dlg h2{font-size:34px}
+.dlg p{margin:6px 0 16px;color:var(--soft)}
+.dlg label{display:block;font-weight:800;margin:14px 0 8px}
+.dlg input{width:100%;min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 12px;font-size:17px}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px}
+.sw button{border:3px solid transparent;border-radius:16px;padding:10px 6px 8px;background:var(--bg);color:var(--ink);font-weight:700;font-size:14px;min-height:44px}
+.sw button i{display:block;height:34px;border-radius:10px;margin-bottom:6px}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.dlg .btn{margin-top:20px;width:100%;font-size:19px;min-height:52px}
+.cbtn{display:flex;align-items:center;gap:8px}
+.cbtn i{width:20px;height:20px;border-radius:50%;background:conic-gradient(#2f5bea 0 60deg,#c2185b 0 120deg,#1f8a4c 0 180deg,#e8590c 0 240deg,#5b3cc4 0 300deg,#00838f 0);border:2px solid #fff;display:block}
+.hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.rank{flex:1 1 260px;background:rgba(255,255,255,.14);border-radius:16px;padding:8px 14px}
+.rank .rt1{display:flex;justify-content:space-between;gap:10px;font-weight:800}
+.rank .rt1 b{font-family:Fredoka,Verdana,serif;font-size:20px}
+.rbar{height:8px;background:rgba(255,255,255,.25);border-radius:9px;margin-top:6px;overflow:hidden}
+.rbar i{display:block;height:100%;background:#fff;border-radius:9px;transition:width .5s}
+.rank small{opacity:.85;font-size:13px}
+.streak{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border-radius:999px;padding:8px 16px;font-weight:800;min-height:44px}
+.streak svg{width:22px;height:22px}
+.streak.hot{background:var(--pink)}
+.streak.hot svg path{fill:var(--sun)}
+.md{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:800 11px/1 "Atkinson Hyperlegible Next",Verdana,serif;color:#1b1d33;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.md.gold{background:#ffcf33}.md.silver{background:#cfd6e4}.md.bronze{background:#e0a46b}
+.tile .mini{margin-right:38px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.bd{display:flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px 6px 6px;background:var(--bg);border:2px solid var(--line);font-size:14px;font-weight:700}
+.bd svg{width:28px;height:28px;flex:none}
+.bd.off{opacity:.45;filter:grayscale(1)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140%);background:#1b1d33;color:#fff;border-radius:16px;padding:12px 20px;font-weight:800;z-index:60;display:flex;gap:10px;align-items:center;transition:transform .3s,visibility .3s;visibility:hidden;max-width:calc(100vw - 32px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.toast.on{transform:translate(-50%,0);visibility:visible}
+.toast svg{width:30px;height:30px;flex:none}
+.xpop{position:fixed;z-index:55;font:800 22px/1 Fredoka,Verdana,serif;color:var(--ok);pointer-events:none;animation:up 1.1s ease-out forwards}
+@keyframes up{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-50px)}}
+.win .bigmd{width:72px;height:72px;font-size:15px;position:static;margin:0 auto 8px}
+.bar{margin:20px 0 0;height:14px;background:rgba(255,255,255,.25);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sun);border-radius:999px;transition:width .5s}
+.barlbl{font-size:14px;margin:6px 0 0;opacity:.9}
+
+/* level map */
+.map{background:var(--blue);padding:22px 0 34px;color:#fff}
+.ch{margin-top:16px}
+.ch h2{font-size:22px;margin:0 0 10px}
+.ch h2 span{font-family:"Atkinson Hyperlegible Next",Verdana,serif;font-weight:400;font-size:15px;opacity:.85;margin-left:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tile{position:relative;text-align:left;border:0;border-radius:18px;padding:14px 14px 12px;background:#fff;color:#1b1d33;min-height:112px;box-shadow:0 5px 0 rgba(0,0,0,.22);transition:transform .12s}
+.tile:hover{transform:translateY(-2px)}
+.tile[aria-current=true]{background:var(--sun);box-shadow:0 5px 0 #c99a00}
+.tile b{display:block;font-family:Fredoka,Verdana,serif;font-size:26px;line-height:1}
+.tile small{display:block;font-size:14px;line-height:1.25;margin-top:4px}
+.tile .st{position:absolute;right:12px;top:12px;font-size:13px;font-weight:800;background:#eef2ff;border-radius:999px;padding:2px 8px}
+.tile.done .st{background:var(--ok);color:#fff}
+.tile.lock{background:rgba(255,255,255,.14);color:#fff;box-shadow:none;cursor:default}
+.tile.lock:hover{transform:none}
+.mini{height:6px;background:#e6e9f5;border-radius:9px;margin-top:10px;overflow:hidden}
+.mini i{display:block;height:100%;background:var(--pink)}
+.tile.done .mini i{background:var(--ok)}
+
+/* section panel */
+main{padding:30px 0 60px}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.head h2{font-size:clamp(30px,5vw,44px)}
+.head .tag{font-weight:800;color:var(--pink);font-size:15px;margin-bottom:4px}
+.tip{margin:18px 0 8px;background:var(--card);border:2px solid var(--line);border-left:8px solid var(--sun);border-radius:16px;padding:14px 18px}
+.tip h3{font-size:19px;margin-bottom:6px}
+.tip p{margin:4px 0}
+.dir{font-weight:800;margin:26px 0 10px;font-size:18px}
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:start}
+.q .n{grid-row:span 3;width:40px;height:40px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800;font-family:Fredoka,Verdana,serif}
+.q.ok{border-color:var(--ok);background:var(--okbg)}
+.q.ok .n{background:var(--ok)}
+.q.shown .n{background:var(--soft)}
+.prob{font-size:19px;padding-top:6px}
+.prob.word{font-size:17px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.row input{width:190px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px;font-size:17px}
+.btn{min-height:44px;border-radius:12px;border:0;padding:6px 16px;font-weight:800;background:var(--blue);color:#fff;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:transparent;color:var(--blueD);box-shadow:none;border:2px solid var(--line)}
+.btn.y{background:var(--sun);color:#1b1d33}
+.btn.r{background:var(--pink)}
+.fb{font-weight:700;min-height:1.4em}
+.fb.good{color:var(--ok)}
+.fb.bad{color:var(--pink)}
+.ans{background:var(--bg);border-radius:12px;padding:8px 12px;margin-top:8px;border:2px dashed var(--line)}
+.ans b{color:var(--ok)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tape{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:6px 0 10px;max-width:560px}
+.trow{display:grid;grid-template-columns:70px minmax(0,1fr);gap:10px;align-items:center;margin:6px 0}
+.tl{font-weight:700;font-size:15px}
+.tb{display:flex;gap:4px}
+.tb i{flex:1;height:34px;border-radius:6px}
+.tb i.e{background:transparent}
+.tt{font-weight:800;text-align:right;font-size:15px;margin-top:4px}
+.rt{border-collapse:collapse;margin:6px 0 10px;font-size:18px;background:var(--card)}
+.rt th,.rt td{border:2px solid var(--line);padding:8px 16px;text-align:center}
+.rt th{text-align:left;font-size:15px}
+.rt td.bl{background:var(--sun);color:#1b1d33;font-weight:800}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.85em;line-height:1.1;margin:0 2px}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 2px}
+.hint{font-size:14px;color:var(--soft);margin-top:4px}
+.win{display:none;margin:24px 0;border-radius:20px;background:var(--sun);color:#1b1d33;padding:20px 22px;text-align:center}
+.win.on{display:block;animation:pop .5s}
+.win h3{font-size:30px}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:26px}
+.rep{margin-top:40px;background:var(--card);border:3px solid var(--blue);border-radius:20px;padding:20px 22px}
+.rep h2{font-size:32px}
+.rep p{margin:6px 0 12px;color:var(--soft)}
+.rep table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+.rep td,.rep th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.rep th{font-size:14px;color:var(--soft)}
+.rep .tot{font-size:20px;font-weight:800}
+.rep textarea{width:100%;height:160px;font:14px/1.4 "Atkinson Hyperlegible Next",Verdana,serif;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;margin-top:10px;display:none}
+.rep textarea.on{display:block}
+.hbtn{min-height:44px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;padding:6px 16px;font-weight:800}
+.key{margin-top:40px;border-top:3px solid var(--line);padding-top:20px}
+.key summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:18px}
+.keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:10px}
+.keygrid div{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px}
+.keygrid h4{margin:0 0 6px;font-family:Fredoka,Verdana,serif;font-size:18px}
+.keygrid ol{margin:0;padding-left:22px}
+.reset{margin-top:14px}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.confetti b{position:absolute;top:-40px;font-size:30px;animation:fall 2s ease-in forwards}
+.emb{position:fixed;z-index:55;font-size:24px;pointer-events:none;transform:translate(-50%,-50%);animation:burst 1s ease-out forwards}
+@keyframes burst{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.6);opacity:0}}
+.confetti i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.confetti,.emb{display:none}}
+@media(max-width:600px){.q{grid-template-columns:36px minmax(0,1fr)}.q .n{width:34px;height:34px}.row input{width:100%}}
+.say{border:2px solid var(--line);background:var(--card);border-radius:10px;min-width:40px;min-height:36px;margin-left:10px;font-size:17px;vertical-align:middle;cursor:pointer}
+.say.wide{display:block;margin:0 0 8px;padding:4px 12px;font-weight:800;color:var(--blueD)}
+.tile.boss{background:linear-gradient(135deg,#ffe066,#ff8fa3)}
+.tile.boss b{font-size:20px}
+.guide{margin:12px 0 6px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:0}
+.guide summary{cursor:pointer;padding:12px 16px;font-weight:800;font-size:17px;color:var(--blueD);list-style:none}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::after{content:" ▾"}.guide[open] summary::after{content:" ▴"}
+.gcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;padding:0 14px 14px}
+.gcard{border:3px solid var(--gc);border-radius:14px;padding:10px 12px;background:color-mix(in srgb,var(--gc) 7%,var(--card))}
+.gh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.gh b{color:var(--gc);font-size:18px;font-family:Fredoka,Verdana,serif}
+.gh span{border:2px solid var(--gc);color:var(--gc);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:800}
+.gcard ol{margin:8px 0;padding-left:24px}.gcard li{margin:5px 0;font-size:15px}.gcard li::marker{color:var(--gc);font-weight:800}
+.gnote{border:2px dashed var(--gc);border-radius:10px;padding:6px 8px;font-size:14px;margin:6px 0}
+.gex{font-size:15px;background:var(--card);border-radius:10px;padding:6px 8px;line-height:2}.gex small{display:block;color:var(--gc);font-weight:800;line-height:1.2}
+.gfoot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;font-size:13px;color:var(--soft)}
+@media (prefers-color-scheme: dark){.gh b,.gh span,.gcard li::marker,.gex small{filter:brightness(1.6)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Math Quest</h1>
+        <p>Pick a level, solve the problems, collect stars, and beat the boss! Keep your multiplication chart next to you. Tap 🔊 to hear a problem.</p>
+      </div>
+      <div class="who">
+        <label for="nm">Name</label>
+        <input id="nm" autocomplete="off" placeholder="Type your name">
+        <button class="hbtn cbtn" type="button" id="gocol"><i></i>Color</button>
+        <button class="hbtn" type="button" id="gorep">My report</button>
+        <div class="score" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#1b1d33" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg><span id="stars">0</span></div>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="rank"><div class="rt1"><b id="rk">Rookie</b><span id="xpt">0 XP</span></div><div class="rbar"><i id="rbar"></i></div><small id="rnext">100 XP to the next rank</small></div>
+      <div class="streak" id="stk" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 13c0-2 1-3.5 2-4.5.2 2 1.2 3 2.2 3C10.5 9 11 5 12 2z"/></svg><span id="stkn">Streak 0</span></div>
+    </div>
+    <div class="bar"><i id="bar"></i></div>
+    <p class="barlbl" id="barlbl">0 of 0 problems finished</p>
+  </div>
+</header>
+<section class="map" aria-label="Levels">
+  <div class="wrap" id="map"></div>
+</section>
+<main class="wrap">
+  <div id="panel"></div>
+  <section class="rep" id="rep" aria-labelledby="reph">
+    <h2 id="reph">My report</h2>
+    <p>At the end of class, tap <b>Send to my teacher</b>, then press <b>Submit</b> on the form that opens.</p>
+    <div id="repbody"></div>
+    <div class="row"><a class="btn y" id="sendrep" href="https://docs.google.com/forms/d/e/1FAIpQLSdkZRzmIGoO1XBXU-pZR_XrwaN69gVAkdcNk9sKzn4SKlqX6w/viewform?usp=pp_url" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;align-items:center">Send to my teacher</a><button class="btn g" type="button" id="copyrep">Copy my report</button><span class="fb" id="copymsg" aria-live="polite"></span></div>
+    <textarea id="reptxt" readonly aria-label="Report text"></textarea>
+  </section>
+  <div class="key"><button class="btn g reset" id="reset" type="button">Start over</button> <span id="resetmsg" class="fb bad"></span></div>
+</main>
+<div class="confetti" id="conf"></div>
+<div class="toast" id="toast" role="status"></div>
+<div class="ov" id="ov"><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="wh">
+  <h2 id="wh">Welcome to Math Quest!</h2>
+  <p>Set up your player before you start. You can change your color any time.</p>
+  <label for="wnm">Your name</label>
+  <input id="wnm" autocomplete="off" placeholder="First and last name">
+  <label id="swl">Pick your color</label>
+  <div class="sw" id="sw" role="group" aria-labelledby="swl"></div>
+  <button class="btn" type="button" id="wgo">Start my quest</button>
+</div></div>
+
+<script>
+{
+const f=(n,d)=>`<span class="fr"><span>${n}</span><span>${d}</span></span>`;
+const mx=(w,n,d)=>`${w}${f(n,d)}`;
+const dot=' • ';
+const tape=(parts,total)=>{const n=parts.reduce((s,p)=>s+p[1],0);return`<div class="tape">${parts.map(([l,k,c])=>`<div class="trow"><span class="tl">${l}</span><span class="tb">${Array.from({length:k},()=>`<i style="background:${c}"></i>`).join('')}${'<i class="e"></i>'.repeat(n-k)}</span></div>`).join('')}<div class="tt">Total: ${total}</div></div>`};
+const rtable=rows=>`<div class="scroll"><table class="rt">${rows.map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(v=>`<td${/^[A-Z]$/.test(v)?' class="bl"':''}>${v}</td>`).join('')}</tr>`).join('')}</table></div>`;
+
+
+/* t: pow | num | pf | fp | yn   a: answer, show: display, dv: divisor (lets "48 R5" count) */
+const CH=[{"n":1,"title":"Numerical Expressions and Factors","secs":[{"id":"1-1","name":"Powers and Exponents","tip":["A <b>power</b> is repeated multiplication. The <b>base</b> is the number you multiply. The <b>exponent</b> tells how many times.","4<sup>3</sup> = 4 • 4 • 4. Do it one step at a time with your chart: 4 • 4 = 16, then 16 • 4 = 64."],"groups":[{"dir":"Write the product as a power.","hint":"Type powers with ^. Example: 5^2","qs":[{"p":"7 • 7","t":"pow","a":"7^2","say":"7 times 7"},{"p":"4 • 4 • 4","t":"pow","a":"4^3","say":"4 times 4 times 4"}]},{"dir":"Find the value of the power.","qs":[{"p":"3<sup>3</sup>","t":"num","a":27,"say":"3 to the third power","why":"3 • 3 = 9, then 9 • 3 = 27"},{"p":"2<sup>4</sup>","t":"num","a":16,"say":"2 to the fourth power","why":"2 • 2 = 4, 4 • 2 = 8, 8 • 2 = 16"}]},{"dir":"Is the number a perfect square?","qs":[{"p":"49","t":"yn","a":"Yes","why":"7 • 7 = 49"}]},{"dir":"Word problem: A square garden is 9 feet long and 9 feet wide.","qs":[{"w":1,"p":"What is the <b>area</b> in square feet?","t":"num","a":81,"show":"81 square feet","why":"9 • 9 = 81"}]}]},
+{"id":"1-2","name":"Order of Operations","tip":["<b>P</b>arentheses, <b>E</b>xponents, <b>M</b>ultiply and <b>D</b>ivide left to right, <b>A</b>dd and <b>S</b>ubtract left to right.","Do one step. Rewrite the rest. Then do the next step."],"groups":[{"dir":"Evaluate the expression.","qs":[{"p":"4 + 3 • 5","t":"num","a":19,"why":"Multiply first: 3 • 5 = 15, then 4 + 15 = 19"},{"p":"20 − 12 ÷ 4","t":"num","a":17,"why":"Divide first: 12 ÷ 4 = 3, then 20 − 3 = 17"},{"p":"(8 + 4) ÷ 3","t":"num","a":4,"why":"Parentheses first: 8 + 4 = 12, then 12 ÷ 3 = 4"},{"p":"18 ÷ 3 • 2","t":"num","a":12,"why":"Left to right: 18 ÷ 3 = 6, then 6 • 2 = 12"},{"p":"2 • 3<sup>2</sup>","t":"num","a":18,"say":"2 times 3 squared","why":"Exponent first: 3<sup>2</sup> = 9, then 2 • 9 = 18"}]},{"dir":"Word problems","qs":[{"w":1,"p":"You buy <b>3 shirts</b> that <b>cost $8 each</b>. You also buy <b>1 hat</b> for <b>$5</b>. What is the <b>total</b> cost?","t":"num","a":29,"u":"$","why":"3 • 8 + 5 = 24 + 5 = $29"}]}]},
+{"id":"1-3","name":"Prime Factorization","tip":["A <b>prime</b> number has only 2 factors: 1 and itself. Primes: 2, 3, 5, 7, 11, 13…","Make a factor tree. Split with your chart until every branch is prime. 24 = 2 • 2 • 2 • 3 = 2<sup>3</sup> • 3."],"groups":[{"dir":"Is the number prime or composite?","qs":[{"p":"7","t":"yn","opts":["Prime","Composite"],"a":"Prime","why":"Only 1 • 7 = 7"},{"p":"9","t":"yn","opts":["Prime","Composite"],"a":"Composite","why":"3 • 3 = 9"}]},{"dir":"List all the factor pairs of the number.","hint":"Type each pair with an x, separated by commas. Example: 1x10, 2x5","qs":[{"p":"12","t":"fp","a":12,"show":"1 • 12, 2 • 6, and 3 • 4"}]},{"dir":"Write the prime factorization.","hint":"Use * or x between factors and ^ for exponents. Example: 2*3^2 or 2x3x3","qs":[{"p":"24","t":"pf","a":24,"show":"2<sup>3</sup> • 3"},{"p":"36","t":"pf","a":36,"show":"2<sup>2</sup> • 3<sup>2</sup>"},{"p":"45","t":"pf","a":45,"show":"3<sup>2</sup> • 5"}]}]},
+{"id":"1-4","name":"Greatest Common Factor","tip":["The <b>GCF</b> is the <b>biggest</b> factor two numbers share.","Use the cake method: divide both numbers by the same prime until 1 is the only factor they share. Multiply the numbers on the side."],"groups":[{"dir":"Find the GCF.","qs":[{"p":"8, 12","t":"num","a":4,"say":"8 and 12"},{"p":"12, 18","t":"num","a":6,"say":"12 and 18"},{"p":"16, 24","t":"num","a":8,"say":"16 and 24","why":"Cake: 2, 2, 2 on the side. 2 • 2 • 2 = 8"}]},{"dir":"Word problem: You have 12 pencils and 18 erasers. You put them in bags. Every bag is the same. Nothing is left over.","qs":[{"w":1,"p":"a) What is the <b>greatest</b> number of bags you can make?","t":"num","a":6,"why":"GCF of 12 and 18 is 6."},{"w":1,"p":"b) How many <b>pencils</b> go in <b>each</b> bag?","t":"num","a":2,"why":"12 ÷ 6 = 2"},{"w":1,"p":"c) How many <b>erasers</b> go in <b>each</b> bag?","t":"num","a":3,"why":"18 ÷ 6 = 3"}]}]},
+{"id":"1-5","name":"Least Common Multiple","tip":["The <b>LCM</b> is the <b>smallest</b> multiple two numbers share.","Skip count down your chart: 4, 8, <b>12</b> and 6, <b>12</b>. The LCM of 4 and 6 is 12."],"groups":[{"dir":"Find the LCM.","qs":[{"p":"3, 4","t":"num","a":12,"say":"3 and 4"},{"p":"6, 8","t":"num","a":24,"say":"6 and 8"},{"p":"2, 3, 4","t":"num","a":12,"say":"2, 3, and 4"}]},{"dir":"GCF or LCM? Read the question. Pick what you would find.","qs":[{"w":1,"p":"What is the <b>greatest</b> number of <b>equal groups</b> you can make?","t":"yn","opts":["GCF","LCM"],"a":"GCF","why":"Splitting into the greatest number of equal groups → GCF"},{"w":1,"p":"<b>When</b> will both things happen at the <b>same time again</b>?","t":"yn","opts":["GCF","LCM"],"a":"LCM","why":"Happening together again → LCM"}]},{"dir":"Word problem","qs":[{"w":1,"p":"Jen goes to the gym <b>every 4 days</b>. Sam goes <b>every 6 days</b>. They both go today. In how many days will they <b>both go again</b>?","t":"num","a":12,"show":"12 days","why":"LCM of 4 and 6 is 12."}]}]},
+{"id":"1-6","name":"Boss Battle: Chapter 1","boss":1,"tip":["The boss mixes everything from Chapter 1.","Read each problem. Ask: power? order of operations? GCF? LCM?"],"groups":[{"dir":"Defeat the boss!","qs":[{"p":"5<sup>2</sup>","t":"num","a":25,"say":"5 squared"},{"p":"3 + 4 • 2<sup>2</sup>","t":"num","a":19,"say":"3 plus 4 times 2 squared","why":"2<sup>2</sup> = 4, 4 • 4 = 16, 3 + 16 = 19"},{"p":"Prime factorization of 20","t":"pf","a":20,"show":"2<sup>2</sup> • 5"},{"p":"GCF of 18 and 24","t":"num","a":6},{"p":"LCM of 8 and 12","t":"num","a":24},{"w":1,"p":"Hot dogs come in packs of <b>8</b>. Buns come in packs of <b>12</b>. What is the <b>least</b> number of each you can buy to have the <b>same</b> number?","t":"num","a":24,"why":"LCM of 8 and 12 is 24."}]}]}]},{"n":2,"title":"Fractions and Decimals","secs":[{"id":"2-0","lab":"M→I","name":"Mixed Number → Improper Fraction","guide":["mi"],"tip":["Multiply, Add, Keep.","Your Fraction Guide, pages 4–5, has these steps. Tap <b>Show my Fraction Guide steps</b> any time you want them."],"groups":[{"dir":"Write the mixed number as an improper fraction.","hint":"Type it like 17/5.","qs":[{"p":"2<span class=\"fr\"><span>1</span><span>3</span></span>","t":"num","imp":1,"a":[7,3],"say":"2 and 1 over 3","why":"① 2 · 3 = 6  ② 6 + 1 = 7  ③ keep the 3 → <span class=\"fr\"><span>7</span><span>3</span></span>"},{"p":"1<span class=\"fr\"><span>3</span><span>4</span></span>","t":"num","imp":1,"a":[7,4],"say":"1 and 3 over 4","why":"① 1 · 4 = 4  ② 4 + 3 = 7  ③ keep the 4 → <span class=\"fr\"><span>7</span><span>4</span></span>"},{"p":"4<span class=\"fr\"><span>1</span><span>2</span></span>","t":"num","imp":1,"a":[9,2],"say":"4 and 1 over 2","why":"① 4 · 2 = 8  ② 8 + 1 = 9  ③ keep the 2 → <span class=\"fr\"><span>9</span><span>2</span></span>"},{"p":"2<span class=\"fr\"><span>5</span><span>6</span></span>","t":"num","imp":1,"a":[17,6],"say":"2 and 5 over 6","why":"① 2 · 6 = 12  ② 12 + 5 = 17  ③ keep the 6 → <span class=\"fr\"><span>17</span><span>6</span></span>"},{"p":"5<span class=\"fr\"><span>2</span><span>3</span></span>","t":"num","imp":1,"a":[17,3],"say":"5 and 2 over 3","why":"① 5 · 3 = 15  ② 15 + 2 = 17  ③ keep the 3 → <span class=\"fr\"><span>17</span><span>3</span></span>"},{"p":"3<span class=\"fr\"><span>3</span><span>8</span></span>","t":"num","imp":1,"a":[27,8],"say":"3 and 3 over 8","why":"① 3 · 8 = 24  ② 24 + 3 = 27  ③ keep the 8 → <span class=\"fr\"><span>27</span><span>8</span></span>"}]}]},
+{"id":"2-1","name":"Multiplying Fractions","tip":["Make it a fraction. Can you simplify? Then multiply the tops and multiply the bottoms: <span class=\"fr\"><span>2</span><span>3</span></span> • <span class=\"fr\"><span>3</span><span>5</span></span> = <span class=\"fr\"><span>2</span><span>5</span></span>.","A whole number goes over 1: 8 = <span class=\"fr\"><span>8</span><span>1</span></span>. A mixed number becomes improper: 1<span class=\"fr\"><span>1</span><span>2</span></span> = <span class=\"fr\"><span>3</span><span>2</span></span>."],"groups":[{"dir":"Multiply.","hint":"Type fractions like 3/4 and mixed numbers like 2 1/3. You do not have to simplify.","qs":[{"p":"<span class=\"fr\"><span>1</span><span>2</span></span> • <span class=\"fr\"><span>3</span><span>4</span></span>","t":"num","a":[3,8],"say":"1 half times 3 fourths"},{"p":"<span class=\"fr\"><span>2</span><span>3</span></span> • <span class=\"fr\"><span>3</span><span>5</span></span>","t":"num","a":[2,5],"say":"2 thirds times 3 fifths","why":"Cancel the 3s: <span class=\"fr\"><span>2</span><span>1</span></span> • <span class=\"fr\"><span>1</span><span>5</span></span> = <span class=\"fr\"><span>2</span><span>5</span></span>"},{"p":"<span class=\"fr\"><span>3</span><span>4</span></span> • 8","t":"num","a":6,"say":"3 fourths times 8","why":"<span class=\"fr\"><span>3</span><span>4</span></span> • <span class=\"fr\"><span>8</span><span>1</span></span> = <span class=\"fr\"><span>24</span><span>4</span></span> = 6"},{"p":"1<span class=\"fr\"><span>1</span><span>2</span></span> • <span class=\"fr\"><span>2</span><span>3</span></span>","t":"num","a":1,"say":"1 and 1 half times 2 thirds","why":"<span class=\"fr\"><span>3</span><span>2</span></span> • <span class=\"fr\"><span>2</span><span>3</span></span> = <span class=\"fr\"><span>6</span><span>6</span></span> = 1"},{"p":"2<span class=\"fr\"><span>1</span><span>2</span></span> • 1<span class=\"fr\"><span>1</span><span>5</span></span>","t":"num","a":3,"say":"2 and 1 half times 1 and 1 fifth","why":"<span class=\"fr\"><span>5</span><span>2</span></span> • <span class=\"fr\"><span>6</span><span>5</span></span> = <span class=\"fr\"><span>30</span><span>10</span></span> = 3"}]},{"dir":"Word problems","qs":[{"w":1,"p":"<b>Each</b> batch of cookies needs <span class=\"fr\"><span>2</span><span>3</span></span> cup of sugar. You make <b>6 batches</b>. How many cups of sugar do you need?","t":"num","a":4,"say":"Each batch of cookies needs 2 thirds cup of sugar. You make 6 batches. How many cups of sugar do you need?","show":"4 cups","why":"<span class=\"fr\"><span>2</span><span>3</span></span> • 6 = <span class=\"fr\"><span>12</span><span>3</span></span> = 4"}]}],"guide":["mi","mul","simp"]},
+{"id":"2-2","lab":"2.2–2.3","name":"Dividing Fractions and Mixed Numbers","guide":["mi","div","simp"],"tip":["Make it a fraction first: if it’s mixed, make it improper. If it’s a whole number, put it over 1.","Then Keep, Change, Flip, and multiply straight across."],"groups":[{"dir":"Divide.","hint":"Type fractions like 3/4 and mixed numbers like 2 1/3. You do not have to simplify.","qs":[{"p":"<span class=\"fr\"><span>1</span><span>2</span></span> ÷ <span class=\"fr\"><span>1</span><span>4</span></span>","t":"num","a":2,"say":"1 half divided by 1 fourth","why":"<span class=\"fr\"><span>1</span><span>2</span></span> • <span class=\"fr\"><span>4</span><span>1</span></span> = <span class=\"fr\"><span>4</span><span>2</span></span> = 2"},{"p":"<span class=\"fr\"><span>5</span><span>6</span></span> ÷ <span class=\"fr\"><span>2</span><span>3</span></span>","t":"num","a":[5,4],"say":"5 sixths divided by 2 thirds","why":"<span class=\"fr\"><span>5</span><span>6</span></span> • <span class=\"fr\"><span>3</span><span>2</span></span> = <span class=\"fr\"><span>15</span><span>12</span></span> = <span class=\"fr\"><span>5</span><span>4</span></span> or 1<span class=\"fr\"><span>1</span><span>4</span></span>"},{"p":"6 ÷ <span class=\"fr\"><span>3</span><span>4</span></span>","t":"num","a":8,"say":"6 divided by 3 fourths","why":"<span class=\"fr\"><span>6</span><span>1</span></span> • <span class=\"fr\"><span>4</span><span>3</span></span> = <span class=\"fr\"><span>24</span><span>3</span></span> = 8"},{"p":"4<span class=\"fr\"><span>1</span><span>2</span></span> ÷ 1<span class=\"fr\"><span>1</span><span>2</span></span>","t":"num","a":3,"say":"4 and 1 half divided by 1 and 1 half","why":"<span class=\"fr\"><span>9</span><span>2</span></span> • <span class=\"fr\"><span>2</span><span>3</span></span> = <span class=\"fr\"><span>18</span><span>6</span></span> = 3"},{"p":"3<span class=\"fr\"><span>1</span><span>3</span></span> ÷ 2","t":"num","a":[5,3],"say":"3 and 1 third divided by 2","why":"<span class=\"fr\"><span>10</span><span>3</span></span> • <span class=\"fr\"><span>1</span><span>2</span></span> = <span class=\"fr\"><span>10</span><span>6</span></span> = <span class=\"fr\"><span>5</span><span>3</span></span> or 1<span class=\"fr\"><span>2</span><span>3</span></span>"}]},{"dir":"Word problem","qs":[{"w":1,"p":"You have <b>10 feet</b> of ribbon. You cut it into pieces that are 2<span class=\"fr\"><span>1</span><span>2</span></span> feet long. <b>How many</b> pieces do you get?","t":"num","a":4,"say":"You have 10 feet of ribbon. You cut it into pieces that are 2 and 1 half feet long. How many pieces do you get?","why":"10 ÷ <span class=\"fr\"><span>5</span><span>2</span></span> = <span class=\"fr\"><span>10</span><span>1</span></span> • <span class=\"fr\"><span>2</span><span>5</span></span> = 4"}]}]},
+{"id":"2-4","name":"Adding and Subtracting Decimals","tip":["Line up the decimal points. Every digit sits under the same place.","Fill empty places with zeros: 12 − 4.36 becomes 12.00 − 4.36."],"groups":[{"dir":"Add or subtract.","hint":"Type decimals like 4.25.","qs":[{"p":"8.13 + 2.76","t":"num","a":10.89},{"p":"15.5 + 8.229","t":"num","a":23.729,"why":"15.500 + 8.229 = 23.729"},{"p":"6.34 − 5.33","t":"num","a":1.01},{"p":"12 − 4.36","t":"num","a":7.64,"why":"12.00 − 4.36 = 7.64"}]},{"dir":"Word problems","qs":[{"w":1,"p":"A triangle has sides <b>5.4 cm</b>, <b>3.25 cm</b>, and <b>6.8 cm</b>. What is the <b>perimeter</b>? (Perimeter = <b>add</b> all the sides.)","t":"num","a":15.45,"show":"15.45 cm","why":"5.40 + 3.25 + 6.80 = 15.45"},{"w":1,"p":"A shirt <b>costs</b> $13.47. You <b>pay with</b> a $20 bill. How much <b>change</b> do you get?","t":"num","a":6.53,"u":"$","show":"$6.53","why":"20.00 − 13.47 = $6.53"}]}]},
+{"id":"2-5","name":"Multiplying Decimals","tip":["Multiply like whole numbers. Ignore the decimal points for now.","Count the decimal places in <b>both</b> factors. Your answer gets that many places: 1.5 • 0.3 → 15 • 3 = 45 → 0.45."],"groups":[{"dir":"Multiply.","qs":[{"p":"6 • 3.91","t":"num","a":23.46},{"p":"0.016 • 3","t":"num","a":0.048,"why":"16 • 3 = 48. Three places → 0.048"},{"p":"1.5 • 0.3","t":"num","a":0.45},{"p":"2.4 • 1.2","t":"num","a":2.88}]},{"dir":"Is the decimal point in the right place?","qs":[{"p":"0.4 • 0.2 = 0.8","t":"yn","a":"No","say":"0.4 times 0.2 equals 0.8","why":"4 • 2 = 8, and there are 2 places in all, so 0.08."}]},{"dir":"Word problems","qs":[{"w":1,"p":"Clay <b>costs</b> $2.40 <b>per pound</b>. A teacher buys <b>1.5 pounds</b>. How much does the clay <b>cost</b>?","t":"num","a":3.6,"u":"$","show":"$3.60","why":"1.5 • 2.40 = $3.60"}]}]},
+{"id":"2-6","name":"Dividing Whole Numbers","tip":["The <b>total</b> goes inside the house. Then: Divide, Multiply, Subtract, Bring down. Repeat.","Write a remainder as a fraction over the divisor: 437 ÷ 9 = 48 R5 = 48 5⁄9."],"groups":[{"dir":"Divide. Write any remainder as a fraction.","hint":"Type 48 5/9 or 48 R5.","qs":[{"p":"84 ÷ 7","t":"num","a":12},{"p":"672 ÷ 8","t":"num","a":84},{"p":"1,236 ÷ 12","t":"num","a":103,"why":"12 ÷ 12 = 1. 3 ÷ 12 = 0, so write a 0. 36 ÷ 12 = 3."},{"p":"437 ÷ 9","t":"num","a":[437,9],"dv":9,"show":"48 5⁄9 (48 R5)"}]},{"dir":"Word problems","qs":[{"w":1,"p":"A go-kart <b>costs</b> $960 in <b>total</b>. You <b>split</b> it into <b>8 equal</b> payments. How much is <b>each</b> payment?","t":"num","a":120,"u":"$","why":"960 ÷ 8 = $120"},{"w":1,"p":"A ride holds <b>8 people each</b> time. <b>100 people</b> in <b>total</b> are waiting. How many <b>rides</b> are needed so everyone rides?","t":"num","a":13,"show":"13 rides","why":"100 ÷ 8 = 12 R4. 12 full rides, plus 1 more for the last 4 people = 13"}]}]},
+{"id":"2-7","name":"Dividing a Decimal by a Whole Number","tip":["The decimal goes inside the house. The whole number goes outside. <b>No decimals outside the house!</b>","Bring the decimal point straight up into your answer. Then divide like whole numbers."],"groups":[{"dir":"Divide.","qs":[{"p":"7.6 ÷ 4","t":"num","a":1.9},{"p":"22.2 ÷ 6","t":"num","a":3.7},{"p":"9.45 ÷ 9","t":"num","a":1.05,"why":"9 ÷ 9 = 1. Point goes up. 4 ÷ 9 = 0, so write a 0. 45 ÷ 9 = 5. Answer: 1.05"},{"p":"4.368 ÷ 12","t":"num","a":0.364}]},{"dir":"Is the decimal point in the right place?","qs":[{"p":"4.8 ÷ 4 = 12","t":"yn","a":"No","say":"4.8 divided by 4 equals 12","why":"Bring the point straight up: 4.8 ÷ 4 = 1.2"}]},{"dir":"Word problems","qs":[{"w":1,"p":"<b>3 friends split</b> a $14.85 bill <b>equally</b>. How much does <b>each</b> friend pay?","t":"num","a":4.95,"u":"$","show":"$4.95","why":"14.85 ÷ 3 = $4.95"}]}]},
+{"id":"2-8","name":"Boss Battle: Chapter 2","boss":1,"tip":["The boss mixes fractions and decimals.","Look at the sign first: +, −, •, or ÷? Then use the steps for that sign."],"groups":[{"dir":"Defeat the boss!","qs":[{"p":"<span class=\"fr\"><span>2</span><span>5</span></span> • <span class=\"fr\"><span>5</span><span>8</span></span>","t":"num","a":[1,4],"say":"2 fifths times 5 eighths","why":"<span class=\"fr\"><span>10</span><span>40</span></span> = <span class=\"fr\"><span>1</span><span>4</span></span>"},{"p":"<span class=\"fr\"><span>3</span><span>4</span></span> ÷ <span class=\"fr\"><span>1</span><span>8</span></span>","t":"num","a":6,"say":"3 fourths divided by 1 eighth","why":"<span class=\"fr\"><span>3</span><span>4</span></span> • <span class=\"fr\"><span>8</span><span>1</span></span> = <span class=\"fr\"><span>24</span><span>4</span></span> = 6"},{"p":"14.2 + 5.85","t":"num","a":20.05},{"p":"2.5 • 4 + 1.3","t":"num","a":11.3,"why":"Multiply first: 2.5 • 4 = 10, then 10 + 1.3 = 11.3"},{"p":"9.6 ÷ 3 − 1.25","t":"num","a":1.95,"why":"Divide first: 9.6 ÷ 3 = 3.2, then 3.20 − 1.25 = 1.95"},{"w":1,"p":"You buy <b>3 pens</b> that <b>cost $1.25 each</b> and a notebook for <b>$2.80</b>. You <b>pay with</b> a $10 bill. How much <b>change</b> do you get?","t":"num","a":3.45,"u":"$","show":"$3.45","why":"3 • 1.25 = 3.75, 3.75 + 2.80 = 6.55, 10.00 − 6.55 = $3.45"},{"w":1,"p":"<b>4 friends split</b> an $18.60 pizza <b>equally</b>. How much does <b>each</b> friend pay?","t":"num","a":4.65,"u":"$","show":"$4.65","why":"18.60 ÷ 4 = $4.65"}]}],"guide":["mul","div","simp"]}]},{"n":3,"title":"Dividing by a Decimal","locked":1,"secs":[{"id":"3-1","name":"Dividing by a Decimal"},
+{"id":"3-2","name":"Boss Battle: Decimal Division"}]}];
+
+/* speech */
+const canSpeak='speechSynthesis' in window;
+function sayTxt(h){return String(h).replace(/(\d+)<span class="fr"><span>([^<]+)<\/span><span>([^<]+)<\/span><\/span>/g,' $1 and $2 over $3 ').replace(/<span class="fr"><span>([^<]+)<\/span><span>([^<]+)<\/span><\/span>/g,' $1 over $2 ').replace(/<sup>2<\/sup>/g,' squared ').replace(/<sup>3<\/sup>/g,' cubed ').replace(/<sup>(\d+)<\/sup>/g,' to the power of $1 ').replace(/<[^>]+>/g,' ').replace(/•/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/\(/g,' ').replace(/\)/g,' ').replace(/=/g,' equals ').replace(/\s+/g,' ')}
+function speak(t){if(!canSpeak)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(sayTxt(t));u.rate=.85;u.lang='en-US';speechSynthesis.speak(u)}catch(e){}}
+
+/* Fraction Guide steps (from the students' booklet) */
+const lab=s=>s.lab||s.id.replace('-','.');
+const GUIDE={
+ mi:{t:'Mixed Number → Improper',tag:'Multiply, Add, Keep',pg:'4–5',c:'#e8590c',
+  st:[['Multiply:','whole number · denominator'],['Add:','that product + numerator = new numerator'],['Keep:','the same denominator']],
+  ex:`${mx(3,2,5)} → ① 3 · 5 = 15 → ② 15 + 2 = 17 → ③ keep the 5 → ${f(17,5)}`,
+  say:'Mixed number to improper. Multiply, add, keep. Step 1, multiply: whole number times denominator. Step 2, add: that product plus numerator equals the new numerator. Step 3, keep: the same denominator.'},
+ mul:{t:'Multiply',tag:'Straight across',pg:'16–17',c:'#1f8a4c',
+  st:[['Make it a fraction','If it’s mixed, make it improper. If it’s a whole number, put it over 1.'],['Simplify before you multiply','when a numerator and a denominator have a common factor.'],['Multiply straight across','numerator · numerator, denominator · denominator'],['Can you simplify?','']],
+  note:'You can’t always simplify! If no numerator and denominator share a common factor, skip to step 3.',
+  ex:`${f(5,3)} · ${f(6,7)} → 3 and 6 both ÷ 3 → ${f(5,1)} · ${f(2,7)} = ${f(10,7)}`,
+  say:'Multiply, straight across. Step 1, make it a fraction: if it is mixed, make it improper. If it is a whole number, put it over 1. Step 2, simplify before you multiply when a numerator and a denominator have a common factor. Step 3, multiply straight across: numerator times numerator, denominator times denominator. Step 4, can you simplify?'},
+ div:{t:'Divide',tag:'Keep, Change, Flip',pg:'18–19',c:'#6a3fc4',
+  st:[['Make it a fraction','If it’s mixed, make it improper. If it’s a whole number, put it over 1.'],['Keep, Change, Flip','KEEP the first fraction. CHANGE ÷ to · (multiply). FLIP the second fraction (the reciprocal).'],['Simplify before you multiply','when a numerator and a denominator have a common factor.'],['Multiply straight across','numerator · numerator, denominator · denominator'],['Can you simplify?','']],
+  ex:`${f(7,2)} ÷ ${f(5,6)} → ${f(7,2)} · ${f(6,5)} → 2 and 6 both ÷ 2 → ${f(7,1)} · ${f(3,5)} = ${f(21,5)}`,
+  say:'Divide. Keep, change, flip. Step 1, make it a fraction: if it is mixed, make it improper. If it is a whole number, put it over 1. Step 2, keep the first fraction. Change divide to multiply. Flip the second fraction. Step 3, simplify before you multiply when a numerator and a denominator have a common factor. Step 4, multiply straight across. Step 5, can you simplify?'},
+ simp:{t:'Simplify a Fraction',tag:'Optional here',pg:'6–7',c:'#0b7a8a',
+  st:[['Find the GCF','of the numerator and the denominator.'],['Divide the numerator AND the denominator','by the GCF.'],['I’m done','when the only number that divides both is 1.']],
+  note:'In this game, an answer that is not simplified still counts.',
+  ex:`${f(6,8)} → GCF of 6 and 8 is 2 → ${f('6 ÷ 2','8 ÷ 2')} = ${f(3,4)}`,
+  say:'Simplify a fraction. Step 1, find the GCF of the numerator and the denominator. Step 2, divide the numerator and the denominator by the GCF. Step 3, I am done when the only number that divides both is 1. In this game, an answer that is not simplified still counts.'}};
+function guideHTML(s){
+  if(!s.guide)return'';
+  return`<details class="guide"${S.gopen?' open':''}><summary>📒 Show my Fraction Guide steps</summary><div class="gcards">${s.guide.map(k=>{const g=GUIDE[k];return`<div class="gcard" style="--gc:${g.c}"><div class="gh"><b>${g.t}</b><span>${g.tag}</span></div>
+  <ol>${g.st.map(([b,t])=>`<li><b>${b}</b>${t?' '+t:''}</li>`).join('')}</ol>${g.note?`<p class="gnote">${g.note}</p>`:''}<div class="gex"><small>EXAMPLE</small>${g.ex}</div>
+  <div class="gfoot"><span>Booklet pages ${g.pg}</span>${canSpeak?`<button class="say" type="button" data-sayg="${k}" aria-label="Read the ${g.t} steps">🔊</button>`:''}</div></div>`}).join('')}</div></details>`}
+/* flatten */
+const SECS=CH.filter(c=>!c.locked).flatMap(c=>c.secs);
+SECS.forEach(s=>{let k=0;s.groups.forEach(g=>g.qs.forEach(q=>{k++;q.k=k;q.id=s.id+'-'+k;if(s.boss)q.boss=1}))});
+const ALL=SECS.flatMap(s=>s.groups.flatMap(g=>g.qs));
+
+/* fraction helpers */
+const G=(a,b)=>b?G(b,a%b):Math.abs(a);
+const val=a=>Array.isArray(a)?a[0]/a[1]:a;
+const mixedTxt=a=>{if(!Array.isArray(a))return String(a);const[n,d]=a,w=Math.floor(n/d),r=n%d;return w?(r?mx(w,r,d):String(w)):f(r,d)};
+const showAns=q=>q.show||(q.imp?f(q.a[0],q.a[1]):0)||(q.t==='pow'?q.a.replace(/\^(\d+)/,'<sup>$1</sup>'):0)||(q.u==='$'?'$'+q.a:mixedTxt(q.a));
+
+/* parse student number: returns {v, unsimplified} or null */
+function parseNum(s){
+  s=s.toLowerCase().replace(/[$,]/g,'').replace(/[a-z²\s]+$/,'').trim().replace(/\s+/g,' ');
+  let m;
+  if(m=s.match(/^(-?\d+) (\d+)\/(\d+)$/)){const w=+m[1],n=+m[2],d=+m[3];if(!d)return null;return{v:w+n/d,uns:G(n,d)>1||n>=d}}
+  if(m=s.match(/^(-?\d+)\/(\d+)$/)){const n=+m[1],d=+m[2];if(!d)return null;return{v:n/d,uns:G(n,d)>1&&d!==1}}
+  if(/^-?(\d+\.?\d*|\.\d+)$/.test(s))return{v:+s,uns:false};
+  return null;
+}
+const norm=s=>s.replace(/\s+/g,'').replace(/\*\*/g,'^').replace(/²/g,'^2').replace(/³/g,'^3').replace(/⁴/g,'^4').replace(/⁵/g,'^5');
+const isPrime=n=>{if(n<2)return false;for(let i=2;i*i<=n;i++)if(n%i===0)return false;return true};
+function checkPF(s,target){
+  const parts=norm(s).toLowerCase().split(/[*x×•·.]/).filter(Boolean);
+  if(!parts.length)return'bad';
+  let prod=1;
+  for(const p of parts){const m=p.match(/^(\d+)(?:\^(\d+))?$/);if(!m)return'bad';const b=+m[1],e=m[2]?+m[2]:1;if(!isPrime(b))return'notprime';prod*=b**e}
+  return prod===target?'ok':'bad';
+}
+
+function grade(q,raw){
+  const s=raw.trim();if(!s)return{r:'empty'};
+  if(q.t==='pow'){const n=norm(s);if(n===q.a)return{r:'ok'};
+    const[b,e]=q.a.split('^');if(+n===(+b)**(+e))return{r:'close',msg:'That’s the value. Write it as a power, like '+b+'^?'};return{r:'no'}}
+  if(q.t==='pf'){const r=checkPF(s,q.a);if(r==='ok')return{r:'ok'};if(r==='notprime')return{r:'close',msg:'Keep going. Every factor has to be prime.'};return{r:'no'}}
+  if(q.t==='fp'){
+    const n=q.a,nums=(s.match(/\d+/g)||[]).map(Number);
+    const want=[];for(let i=1;i*i<=n;i++)if(n%i===0)want.push(i+'x'+n/i);
+    if(nums.length%2)return{r:'close',msg:'Each pair needs two numbers, like 1x'+n+'.'};
+    const got=[];for(let i=0;i<nums.length;i+=2){const a=Math.min(nums[i],nums[i+1]),b=Math.max(nums[i],nums[i+1]);got.push([a,b])}
+    const bad=got.filter(([a,b])=>a*b!==n);
+    if(bad.length)return{r:'close',msg:`${bad[0][0]} x ${bad[0][1]} doesn’t equal ${n}. Each pair should multiply to ${n}.`};
+    const keys=got.map(([a,b])=>a+'x'+b),uniq=[...new Set(keys)];
+    if(uniq.length<keys.length)return{r:'close',msg:'You listed the same pair twice. (2x7 and 7x2 are the same pair.)'};
+    const miss=want.length-uniq.length;
+    if(miss>0)return{r:'close',msg:`Good so far! You’re missing ${miss} pair${miss>1?'s':''}. Try every number from 1 up.`};
+    return{r:'ok'};
+  }
+  if(q.t==='ratio'){const m=s.toLowerCase().replace(/\s+/g,' ').match(/^(\d+) ?(?::|to|\/) ?(\d+)$/);if(!m)return{r:'close',msg:'Write a ratio like 3:4.'};const x=+m[1],y=+m[2],[A,B]=q.a;if(x*B!==y*A||!y)return{r:'no'};if(q.simp&&G(x,y)>1)return{r:'close',msg:'Equivalent! Now write it in simplest form.'};if(!q.simp&&(x!==A||y!==B)&&G(x,y)>1)return{r:'ok'};return{r:'ok'}}
+  if(q.t==='time'){const n=s.toLowerCase().replace(/\s|a\.?m\.?/g,'');return{r:n===q.a?'ok':'no'}}
+  let rm;if(q.dv&&(rm=s.toLowerCase().match(/^(\d+)\s*r\s*(\d+)$/))){const w=+rm[1],x=+rm[2];if(x>=q.dv)return{r:'close',msg:'Your remainder is too big. It has to be less than '+q.dv+'.'};return{r:Math.abs(w+x/q.dv-val(q.a))<1e-9?'ok':'no'}}
+  const p=parseNum(s);if(!p)return{r:'close',msg:'Use a number, fraction like 3/4, or mixed number like 2 1/3.'};
+  const want=val(q.a);
+  if(Math.abs(p.v-want)<1e-9*Math.max(1,Math.abs(want))){
+    if(q.imp&&!/^\d+ ?\/ ?\d+$/.test(s))return{r:'close',msg:'Right value! Now write it as an improper fraction, like 17/5.'};
+    return{r:'ok'}}
+  const w0=val(q.a);if(w0&&p.v&&!Array.isArray(q.a))for(const k of [10,100,1000])if(Math.abs(p.v/w0-k)<1e-9||Math.abs(w0/p.v-k)<1e-9)return{r:'close',msg:'The digits are right! Check where the decimal point goes.'};
+  return{r:'no'};
+}
+
+/* state */
+const KEY='class4-mq-v1';
+let S={name:'',res:{},cur:'1-1',streak:0,best:0,seen:[],theme:''};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&d.res)S=Object.assign(S,d)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+window.claude?.hot?.snapshot?.(()=>S);
+
+const $=i=>document.getElementById(i);
+const done=r=>r&&r.s&&r.s!=='try';
+const stars=()=>ALL.filter(q=>S.res[q.id]?.s==='ok').length;
+const xp=()=>ALL.reduce((t,q)=>{const r=S.res[q.id];return t+(r?.s==='ok'?(r.xp??10):0)},0);
+const RANKS=[[0,'Rookie'],[100,'Apprentice'],[250,'Problem Solver'],[450,'Math Knight'],[650,'Math Wizard'],[850,'Math Legend']];
+const rankOf=x=>{let i=0;RANKS.forEach((r,k)=>{if(x>=r[0])i=k});return i};
+const secQs=s=>s.groups.flatMap(g=>g.qs);
+function medal(s){const qs=secQs(s);if(!qs.every(q=>done(S.res[q.id])))return'';const p=qs.filter(q=>S.res[q.id]?.s==='ok').length/qs.length;return p>=.9?'gold':p>=.7?'silver':'bronze'}
+const STAR='<path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/>';
+const BADGES=[
+ ['first','First star','#ffd23f',()=>stars()>=1],
+ ['hot5','On fire: 5 in a row','#ff4f6d',()=>S.best>=5],
+ ['hot10','Unstoppable: 10 in a row','#ff7a1a',()=>S.best>=10],
+ ['nopeek','No peeking: a full level with no answers shown','#4fd68c',()=>SECS.some(s=>{const qs=secQs(s);return qs.every(q=>S.res[q.id]?.s==='ok')})],
+ ['gold','Gold medal','#ffcf33',()=>SECS.some(s=>medal(s)==='gold')],
+ ['boss','Boss beater: finish a boss battle','#e8355a',()=>SECS.some(s=>s.boss&&medal(s))],
+ ['fr','Fraction hero: all fraction levels','#00a3a3',()=>['2-0','2-1','2-2'].every(i=>medal(SECS.find(s=>s.id===i)))],
+ ['dec','Decimal master: 2.4 to 2.7','#7a5cff',()=>['2-4','2-5','2-6','2-7'].every(i=>medal(SECS.find(s=>s.id===i)))],
+ ['c1','Chapter 1 champion','#2f5bea',()=>CH[0].secs.every(s=>medal(s))],
+ ['c2','Chapter 2 champion','#5b3cc4',()=>CH[1].secs.every(s=>medal(s))],
+ ['all','Quest complete','#e08a00',()=>SECS.every(s=>medal(s))]];
+const bsvg=c=>`<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="${c}"/><g transform="translate(4.8 4.6) scale(.6)" fill="#fff">${STAR}</g></svg>`;
+let tq=[],tbusy=false;
+function toast(html){tq.push(html);if(!tbusy)nextToast()}
+function nextToast(){const t=$('toast');if(!tq.length){tbusy=false;return}tbusy=true;t.innerHTML=tq.shift();t.classList.add('on');setTimeout(()=>{t.classList.remove('on');setTimeout(nextToast,350)},2200)}
+function checkBadges(){BADGES.forEach(([k,n,c,f])=>{if(!S.seen.includes(k)&&f()){S.seen.push(k);toast(`${bsvg(c)}<span>Badge unlocked: ${n} ${em1()}</span>`)}})}
+function xpPop(id,txt){const b=document.querySelector(`[data-q="${id}"] .n`);if(!b)return;const r=b.getBoundingClientRect(),e=document.createElement('div');e.className='xpop';e.textContent=txt+' '+em1();e.style.left=(r.right+8)+'px';e.style.top=(r.top)+'px';document.body.appendChild(e);
+  for(let i=0;i<6;i++){const s=document.createElement('div');s.className='emb';s.textContent=em1();s.style.left=(r.left+r.width/2)+'px';s.style.top=(r.top+r.height/2)+'px';const a=Math.random()*Math.PI*2,d=50+Math.random()*50;s.style.setProperty('--dx',Math.cos(a)*d+'px');s.style.setProperty('--dy',Math.sin(a)*d-30+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1100)}
+  setTimeout(()=>e.remove(),1200)}
+
+function renderTop(){
+  const fin=ALL.filter(q=>done(S.res[q.id])).length;
+  $('stars').textContent=stars();
+  const x=xp(),i=rankOf(x),nx=RANKS[i+1];
+  $('rk').textContent=RANKS[i][1];$('xpt').textContent=x+' XP';
+  $('rbar').style.width=(nx?(x-RANKS[i][0])/(nx[0]-RANKS[i][0])*100:100)+'%';
+  $('rnext').textContent=nx?`${nx[0]-x} XP to ${nx[1]}`:'Top rank reached!';
+  $('stkn').textContent='Streak '+S.streak;$('stk').classList.toggle('hot',S.streak>=3);
+  $('bar').style.width=(fin/ALL.length*100)+'%';
+  $('barlbl').textContent=`${fin} of ${ALL.length} problems finished · ${stars()} stars earned`;
+}
+function renderMap(){
+  $('map').innerHTML=CH.map(c=>`<div class="ch"><h2>${c.locked?'Coming soon':'Chapter '+c.n}<span>${c.title}</span></h2><div class="tiles">${c.secs.map(s=>{
+    if(c.locked)return`<div class="tile lock"><b>🔒</b><small>${s.name}</small></div>`;
+    const qs=s.groups.flatMap(g=>g.qs),st=qs.filter(q=>S.res[q.id]?.s==='ok').length,fin=qs.filter(q=>done(S.res[q.id])).length;
+    return`<button class="tile${fin===qs.length?' done':''}${s.boss?' boss':''}" data-s="${s.id}" aria-current="${S.cur===s.id}" type="button"><span class="st">★ ${st}/${qs.length}</span><b>${s.boss?'👾':lab(s)}</b><small>${s.name}</small><div class="mini"><i style="width:${fin/qs.length*100}%"></i></div>${medal(s)?`<span class="md ${medal(s)}" title="${medal(s)} medal">${medal(s)[0].toUpperCase()}</span>`:''}</button>`}).join('')}</div></div>`).join('');
+}
+function qHTML(q){
+  const r=S.res[q.id]||{},cls=r.s==='ok'?' ok':(r.s==='shown'||r.s==='miss')?' shown':'';
+  let ctl='';
+  const solved=done(r);
+  if(!solved){
+    if(q.t==='yn')ctl=`<div class="row">${(q.opts||['Yes','No']).map(o=>`<button class="btn" type="button" data-yn="${o}">${o}</button>`).join('')}<button class="btn g" type="button" data-show>Show answer</button></div>`;
+    else if(q.t==='self'&&0)ctl=`<div class="row"><button class="btn y" type="button" data-reveal>Check my pairs</button></div>`;
+    else ctl=`<div class="row"><input id="in-${q.id}" aria-label="Answer to problem ${q.k}"${q.t==='fp'?' style="width:min(380px,100%)"':''} value="${(r.v||'').replace(/"/g,'&quot;')}" autocomplete="off" inputmode="text"><button class="btn" type="button" data-check>Check</button><button class="btn g" type="button" data-show>Show answer</button></div>`;
+  }
+  let ans='';
+  if(r.open&&q.t==='self'&&!solved)ans=`<div class="ans">Answer: <b>${q.show}</b><div class="row"><button class="btn" type="button" data-self="ok">I got it ★</button><button class="btn g" type="button" data-self="miss">Not yet</button></div></div>`;
+  if(solved)ans=`<div class="ans">${r.s==='ok'?`${EM()[q.k%EM().length]} Nice work! `:r.s==='miss'?'Keep practicing. ':''}Answer: <b>${q.t==='yn'?q.a:showAns(q)}</b>${q.why?`<div class="hint">${q.why}</div>`:''}</div>`;
+  return`<div class="q${cls}" data-q="${q.id}"><div class="n">${q.k}</div><div class="prob${q.w?' word':''}">${q.p}${canSpeak?`<button class="say" type="button" data-say aria-label="Read problem ${q.k} to me">🔊</button>`:''}</div><div>${ctl}<div class="fb" aria-live="polite"></div>${ans}</div></div>`;
+}
+function renderPanel(){
+  const s=SECS.find(x=>x.id===S.cur)||SECS[0];S.cur=s.id;
+  const i=SECS.indexOf(s),qs=s.groups.flatMap(g=>g.qs),all=qs.every(q=>done(S.res[q.id])),st=qs.filter(q=>S.res[q.id]?.s==='ok').length;
+  $('panel').innerHTML=`<div class="head"><div><div class="tag">${s.boss?'👾 Boss battle · double XP':'Lesson '+lab(s)}</div><h2>${s.name}</h2></div></div>
+  <div class="tip"><h3>Quick tip${canSpeak?' <button class="say" type="button" data-saytip aria-label="Read the tip to me">🔊</button>':''}</h3>${s.tip.map(t=>`<p>${t}</p>`).join('')}</div>
+  ${guideHTML(s)}${s.groups.map(g=>`<div class="dir">${g.dir}</div>${g.fig||''}${g.hint?`<div class="hint">${g.hint}</div>`:''}${g.dir.length>60&&canSpeak?`<button class="say wide" type="button" data-saytxt="${esc(g.dir)}">🔊 Read the directions</button>`:''}${g.qs.map(qHTML).join('')}`).join('')}
+  <div class="win${all?' on':''}" id="win">${all?`<span class="md bigmd ${medal(s)}">${medal(s).toUpperCase()}</span>`:''}<h3>${s.boss?'Boss defeated!':'Level complete!'} ${EM().join(' ')}</h3><p>You earned ${st} of ${qs.length} stars and a ${medal(s)} medal in ${s.name}.${medal(s)!=='gold'?' Get 90% of the stars for gold.':''}</p></div>
+  <div class="nav">${i>0?`<button class="btn g" type="button" data-go="${SECS[i-1].id}">← ${lab(SECS[i-1])} ${SECS[i-1].name}</button>`:'<span></span>'}${i<SECS.length-1?`<button class="btn y" type="button" data-go="${SECS[i+1].id}">Next: ${lab(SECS[i+1])} ${SECS[i+1].name} →</button>`:''}</div>`;
+}
+function renderKey(){
+  $('keygrid').innerHTML=SECS.map(s=>`<div><h4>${s.id.replace('-','.')} ${s.name}</h4><ol>${s.groups.flatMap(g=>g.qs).map(q=>`<li>${q.t==='yn'?q.a:showAns(q)}</li>`).join('')}</ol></div>`).join('');
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+function repData(){
+  const d=new Date(),date=d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+  const rows=SECS.map(s=>{const qs=s.groups.flatMap(g=>g.qs),by=k=>qs.filter(q=>(S.res[q.id]?.s||'')===k).map(q=>q.k);
+    return{id:lab(s),name:s.name,md:medal(s),tot:qs.length,ok:by('ok').length,shown:[...by('shown'),...by('miss')],left:qs.filter(q=>!done(S.res[q.id])).length}});
+  const fin=ALL.filter(q=>done(S.res[q.id])).length;
+  return{date,rows,fin};
+}
+function renderRep(){
+  const r=repData();
+  const rk=RANKS[rankOf(xp())][1],got=BADGES.filter(b=>S.seen.includes(b[0]));
+  $('repbody').innerHTML=`<div class="tot">${esc(S.name||'No name yet')} · ${rk} · ${xp()} XP · ${stars()} of ${ALL.length} stars</div>
+  <div class="hint">${r.date} · ${r.fin} of ${ALL.length} finished · best streak ${S.best}</div>
+  <div class="badges">${BADGES.map(([k,n,c])=>`<span class="bd${S.seen.includes(k)?'':' off'}">${bsvg(c)}${n}</span>`).join('')}</div>
+  <div class="scroll"><table><thead><tr><th>Lesson</th><th>Stars</th><th>Medal</th><th>Looked up or missed</th><th>Not done</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td>${x.id} ${x.name}</td><td>${x.ok}/${x.tot}</td><td>${x.md}</td><td>${x.shown.length?'#'+x.shown.join(', #'):'none'}</td><td>${x.left||''}</td></tr>`).join('')}</tbody></table></div>`;
+  $('reptxt').value=`Math Quest (Class 4) report\nName: ${S.name||'(no name)'}\nDate: ${r.date}\nRank: ${rk}, ${xp()} XP, best streak ${S.best}\nTotal: ${stars()} of ${ALL.length} stars, ${r.fin} of ${ALL.length} finished\nBadges: ${got.map(b=>b[1]).join('; ')||'none yet'}\n`+r.rows.map(x=>`${x.id} ${x.name}: ${x.ok}/${x.tot} stars`+(x.md?` (${x.md} medal)`:'')+(x.shown.length?`; looked up or missed #${x.shown.join(', #')}`:'')+(x.left?`; ${x.left} not done`:'')).join('\n');
+  if($('sendrep'))$('sendrep').href=formLink();
+}
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdkZRzmIGoO1XBXU-pZR_XrwaN69gVAkdcNk9sKzn4SKlqX6w/viewform?usp=pp_url';
+function formLink(){return FORM+'&entry.614877966='+encodeURIComponent(S.name||'')+'&entry.1327788486='+encodeURIComponent($('reptxt').value)}
+function all(){renderTop();renderMap();renderPanel();renderRep();save()}
+
+function confetti(){
+  const c=$('conf'),cols=['#ffd23f','#ff4f6d','#2f5bea','#4fd68c'];
+  c.innerHTML=Array.from({length:40},(_, i)=>`<i style="left:${Math.random()*100}%;background:${cols[i%4]};animation-delay:${Math.random()*.6}s"></i>`).join('')+Array.from({length:24},()=>`<b style="left:${Math.random()*96}%;animation-delay:${Math.random()*.8}s">${em1()}</b>`).join('');
+  setTimeout(()=>c.innerHTML='',2600);
+}
+function after(id){
+  const s=SECS.find(x=>x.id===S.cur),qs=s.groups.flatMap(g=>g.qs);
+  const wasDone=qs.filter(q=>q.id!==id).every(q=>done(S.res[q.id]));
+  all();
+  if(wasDone&&qs.every(q=>done(S.res[q.id]))){confetti();toast(`<span class="md ${medal(s)}" style="position:static">${medal(s)[0].toUpperCase()}</span><span>${medal(s)[0].toUpperCase()+medal(s).slice(1)} medal: ${s.name} ${em1()}</span>`)}
+  const before=rankOf(xp()-(S.res[id]?.xp||0));if(rankOf(xp())>before)toast(`${bsvg('#2f5bea')}<span>Rank up! You are now a ${RANKS[rankOf(xp())][1]} ${em1()}</span>`);
+  checkBadges();save();renderRep();
+}
+
+const THEMES=[['ocean','Ocean','#2f5bea','#6f8cff',['🐬','🌊','🐠','🐳','🐙']],['berry','Berry','#c2185b','#ff6fa3',['🍓','🍒','🫐','🍇','🧁']],['jungle','Jungle','#1f8a4c','#4fd68c',['🦜','🐒','🌴','🐸','🦋']],['sunset','Sunset','#e8590c','#ff9a5c',['🌅','☀️','🍊','🧡','🌻']],['galaxy','Galaxy','#5b3cc4','#9f86ff',['🚀','🪐','🌟','🌙','☄️']],['lagoon','Lagoon','#00838f','#3fd0d9',['🐢','🐚','🏝️','🦀','🐡']]];
+const EM=()=>(THEMES.find(x=>x[0]===S.theme)||THEMES[0])[4];
+const em1=()=>{const a=EM();return a[Math.floor(Math.random()*a.length)]};
+function applyTheme(k){const t=THEMES.find(x=>x[0]===k)||THEMES[0],st=document.documentElement.style;st.setProperty('--blue',t[2]);st.setProperty('--blueD',`light-dark(${t[2]},${t[3]})`)}
+let pick='';
+function drawSw(){$('sw').innerHTML=THEMES.map(([k,n,c])=>`<button type="button" data-th="${k}" aria-pressed="${pick===k}"><i style="background:${c};display:grid;place-items:center;font-size:20px">${THEMES.find(t=>t[0]===k)[4][0]}</i>${n}</button>`).join('')}
+function openWelcome(){pick=S.theme||'ocean';$('wnm').value=S.name||'';drawSw();$('ov').classList.add('on');setTimeout(()=>(S.name?$('wgo'):$('wnm')).focus(),50)}
+function win(id,r){
+  S.streak++;S.best=Math.max(S.best,S.streak);
+  const base=(r.tries?5:10)*(ALL.find(x=>x.id===id)?.boss?2:1),bonus=S.streak>=10?10:S.streak>=5?5:S.streak>=3?2:0;
+  r.s='ok';r.xp=base+bonus;after(id);
+  xpPop(id,`+${r.xp} XP`);
+  if([3,5,10,15,20].includes(S.streak))toast(`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd23f" d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 13c0-2 1-3.5 2-4.5.2 2 1.2 3 2.2 3C10.5 9 11 5 12 2z"/></svg><span>${S.streak} in a row! Streak bonus +${bonus} XP ${em1()}${em1()}</span>`);
+}
+function start(d){
+  if(d&&d.res)S=Object.assign(S,d);
+  $('nm').value=S.name||'';
+  $('nm').addEventListener('input',e=>{S.name=e.target.value;renderRep();save()});
+  $('gorep').addEventListener('click',()=>$('rep').scrollIntoView({behavior:'smooth',block:'start'}));
+  $('sendrep').addEventListener('click',e=>{renderRep();const m=$('copymsg');
+    if(!S.name.trim()){e.preventDefault();m.className='fb bad';m.textContent='Type your name at the top first.';$('nm').focus();return}
+    $('sendrep').href=formLink();m.className='fb good';m.textContent='The form opened in a new tab. Press Submit there to send it!'});
+  $('copyrep').addEventListener('click',async()=>{renderRep();const m=$('copymsg');
+    if(!S.name.trim()){m.className='fb bad';m.textContent='Type your name at the top first.';$('nm').focus();return}
+    try{await navigator.clipboard.writeText($('reptxt').value);m.className='fb good';m.textContent='Copied! Now paste it for your teacher.'}
+    catch(err){const t=$('reptxt');t.classList.add('on');t.focus();t.select();m.className='fb bad';m.textContent='Copy is blocked here. The text is selected below, so press Ctrl+C (or ⌘+C).'}});
+  applyTheme(S.theme);
+  $('sw').addEventListener('click',e=>{const b=e.target.closest('[data-th]');if(!b)return;pick=b.dataset.th;applyTheme(pick);drawSw()});
+  $('wgo').addEventListener('click',()=>{const n=$('wnm').value.trim();if(!n){$('wnm').focus();$('wnm').placeholder='Please type your name';return}
+    S.name=n;$('nm').value=n;S.theme=pick;applyTheme(pick);$('ov').classList.remove('on');all()});
+  $('wnm').addEventListener('keydown',e=>{if(e.key==='Enter')$('wgo').click()});
+  $('ov').addEventListener('keydown',e=>{if(e.key==='Escape'&&S.theme){applyTheme(S.theme);$('ov').classList.remove('on')}});
+  $('gocol').addEventListener('click',openWelcome);
+  if(!S.theme)openWelcome();
+  all();
+  const h=location.hash.slice(1);if(h.startsWith('s')&&SECS.some(s=>s.id===h.slice(1))){S.cur=h.slice(1);all()}
+
+  $('map').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;S.cur=b.dataset.s;history.replaceState(null,'','#s'+S.cur);all();$('panel').scrollIntoView({behavior:'smooth',block:'start'})});
+  $('panel').addEventListener('click',e=>{
+    const sy=e.target.closest('[data-say],[data-saytip],[data-saytxt]');
+    const gs=e.target.closest('[data-sayg]');if(gs){speak(GUIDE[gs.dataset.sayg].say);return}
+    if(sy){const s0=SECS.find(x=>x.id===S.cur);if(sy.dataset.saytip!==undefined)speak(s0.tip.join(' '));else if(sy.dataset.saytxt)speak(sy.dataset.saytxt);else{const q0=ALL.find(x=>x.id===sy.closest('[data-q]').dataset.q),g0=s0.groups.find(g=>g.qs.includes(q0));speak((q0.w&&g0.dir.length>60?g0.dir+' ':'')+(q0.say||q0.p))}return}
+    const go=e.target.closest('[data-go]');
+    if(go){S.cur=go.dataset.go;history.replaceState(null,'','#s'+S.cur);all();$('panel').scrollIntoView({behavior:'smooth',block:'start'});return}
+    const box=e.target.closest('[data-q]');if(!box)return;
+    const id=box.dataset.q,q=ALL.find(x=>x.id===id),r=S.res[id]||(S.res[id]={}),fb=box.querySelector('.fb');
+    if(e.target.closest('[data-check]')){
+      const inp=$('in-'+id);r.v=inp.value;const g=grade(q,inp.value);
+      if(g.r==='ok')win(id,r)
+      else if(g.r==='empty'){fb.className='fb bad';fb.textContent='Type an answer first.';inp.focus()}
+      else{r.tries=(r.tries||0)+1;r.s='try';S.streak=0;renderTop();save();fb.className='fb bad';fb.textContent=g.msg||(r.tries>1?'Not yet. Check each step, or tap Show answer.':'Not quite. Try again!');box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}
+    }
+    const yn=e.target.closest('[data-yn]');
+    if(yn){if(yn.dataset.yn===q.a)win(id,r);else{r.tries=(r.tries||0)+1;S.streak=0;renderTop();save();fb.className='fb bad';fb.textContent='Not quite. Think about it once more!';box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake')}}
+    if(e.target.closest('[data-show]')){r.s='shown';S.streak=0;after(id)}
+    if(e.target.closest('[data-reveal]')){r.open=1;all()}
+    const sf=e.target.closest('[data-self]');if(sf){if(sf.dataset.self==='ok')win(id,r);else{r.s='miss';S.streak=0;after(id)}}
+  });
+  $('panel').addEventListener('toggle',e=>{if(e.target.classList?.contains('guide')){S.gopen=e.target.open;save()}},true);
+  $('panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.target.closest('.q').querySelector('[data-check]')?.click()}});
+  let armed=false;
+  $('reset').addEventListener('click',()=>{if(!armed){armed=true;$('reset').textContent='Tap again to erase everything';$('resetmsg').textContent='';return}
+    armed=false;$('reset').textContent='Start over';S.res={};S.cur='1-1';S.streak=0;S.best=0;S.seen=[];S.theme='';S.name='';$('nm').value='';all();openWelcome();$('resetmsg').textContent='Progress cleared.'});
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
